@@ -2,11 +2,6 @@
 
 **PaperPlaneOS with afterburners for R36S.**
 
-> [!WARNING]
-> **Hobby Project Disclaimer**
->
-> This is a personal hobby project built solely for myself and my own R36S handheld. I am an untrained software engineer experimenting for fun. There is **no guarantee** that anything here will work, won't crash, or won't corrupt your SD card. Always keep a separate, untouched backup SD card if you experiment with any of this.
-
 ## Target Hardware
 
 | Component | Spec |
@@ -55,6 +50,11 @@ Internal binary and filesystem paths stay compatible with upstream [PaperPlaneOS
 Always cross-build/compile with **`-mcpu=cortex-a35`** — never `-mcpu=native` on an ARM64 build host with `FEAT_LSE`, because Cortex-A35 (ARMv8.0-A) will hit `SIGILL`.
 
 See [`CHANGELOG.md`](CHANGELOG.md) for release history and [`ROADMAP.md`](ROADMAP.md) for upcoming work (`v0.1.103`, PanVK `v7` driver engineering, and R36S optimizations).
+
+> [!WARNING]
+> **Hobby Project Disclaimer**
+>
+> This is a personal hobby project built solely for myself and my own R36S handheld. I am an untrained software engineer experimenting for fun. There is **no guarantee** that anything here will work, won't crash, or won't corrupt your SD card. Always keep a separate, untouched backup SD card if you experiment with any of this.
 
 ## Credits & License
 
