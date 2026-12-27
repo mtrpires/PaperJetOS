@@ -2,13 +2,23 @@
 
 All notable changes for PaperJetOS (R36S Panel 4, RK3326). Dates are UTC/local build dates.
 
-## [Unreleased] — `v0.1.103`
+## [0.1.103] — 2026-12-27
 
-### Planned
-- Add `PPFrameBeat()` to PPSSPP's Vulkan present path (fixes 25 s watchdog kill `rc=124` under Vulkan).
-- Auto-calibrate `pp-portmouse` resting stick centers, widen scroll deadzone to `0.30`, and wait for neutral before `EVIOCGRAB` (fixes infinite ImGui scrolling on off-center analog sticks).
-- Hide the Wi-Fi status-bar icon when the USB Wi-Fi adapter is physically unplugged instead of showing grey.
-- Add keyless Libretro Thumbnails cover-art scraping backend to `pp-scrape`.
+Fork tags: [`paperplane@v0.1.103`](https://github.com/mtrpires/paperplane/releases/tag/v0.1.103) (`88e69fd`) · [`paperplane-menu@v0.1.103`](https://github.com/mtrpires/paperplane-menu/releases/tag/v0.1.103) (`013848e`)
+
+Built, verified (`768.00 MiB` ext4, `273.94 MiB` free), and signed (`paperplane-r36s-universal-0.1.103.update`, `161 MiB`, SHA-256 `6a2ac6a686d571a5c20739971425a586074c1e5b4c953966e6ada4f39f806469`). Pending on-device QA for issues `#1`–`#4`.
+
+### Fixed
+- **PPSSPP Vulkan watchdog kill (`#1`):** added `PPVulkanFrameBeat()` on `VulkanRenderManager::Run` (`VKRRunType::PRESENT`) via `packages/ppsspp-standalone/patches/0015-ppsspp-vulkan-frame-beat.patch` (zero fuzz/offset, mirrors `0007`'s OpenGL `$PP_PSP_BEAT` protocol on `VK_SUCCESS || VK_SUBOPTIMAL_KHR`). Verified `PP_PSP first_frame`, `VK_KHR_display`, exact 9/9 `NEEDED` libs, zero LSE atomics, and bit-for-bit reproducible package lock.
+- **`pp-portmouse` ImGui scroll drift (`#2`):** auto-zero resting analog stick centers (ignoring bogus centers >35% from midpoint), widen `PP_PM_DZ_MOVE` (`0.15 → 0.18`) and `PP_PM_DZ_SCROLL` (`0.20 → 0.30`), and defer `EVIOCGRAB` until buttons/d-pad are released (with `1500 ms` fallback) so ports never see stuck inputs.
+- **USB Wi-Fi icon when unplugged (`#3`):** `ppwifi` `write_summary()` now emits `present=0/1` for removable USB adapters; `wifi.{h,c}` hides the status-bar icon (`ICON_NONE`) when `present=0` or the configured USB interface is absent.
+
+### Added
+- **Keyless Libretro Thumbnails cover-art scraper (`#4`):** added `--has-libretro` and `start --source libretro` to `pp-scrape` using `raw.githubusercontent.com/libretro-thumbnails` CDN directly, with sanitization (`&*/:\`<>?\|"` → `_`), `gamelist.xml` title lookup (for arcade shortnames), and a lazy cached 2-step non-recursive GitHub Trees API index fallback (serialized across workers via `g_lr_fetch_m`, streaming path parser with no token cap). In keyless mode, `scraper_screen.c` hides account/ScreenScraper-only rows and skips sign-in (`Data: Libretro Thumbnails`).
+
+### Verified (Host & Image)
+- `paperplane-menu`: `make host unit` (`30812 checks, 0 failed`), `tests/test_scrape.py` (`45 tests, OK` — including 3 ASan/UBSan Libretro tests), `tests/test_menu.py TestScraper` (`18 tests, OK`).
+- `paperplane`: `test_patch_series.py` (`10/10 OK`), `test_pkg.py` (`27/27 OK`), `test_mbr.py` (`7/7 OK`), `test_licences.py` (`9 OK, 1 skipped`), `test_ssh.py` (`16/16 OK`), `test_h700_wifi.py` (`16 OK, 3 skipped`), `locks.py check` (`as SPEC says`).
 
 ## [0.1.102] — 2026-12-26
 

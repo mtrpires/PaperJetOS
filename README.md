@@ -22,11 +22,12 @@ Internal binary and filesystem paths stay compatible with upstream [PaperPlaneOS
 - **[`mtrpires/paperplane`](https://github.com/mtrpires/paperplane)** (`r36s-custom` branch) — OS builder, kernel config, Mesa `26.3.3` + PanVK patches, `vulkan-tools`, RetroArch, PPSSPP, SDL2 patches, and cores.
 - **[`mtrpires/paperplane-menu`](https://github.com/mtrpires/paperplane-menu)** (`r36s-custom` branch) — NEON-software frontend menu, custom themes, `pp-portmouse`, launcher wrappers, and unit tests.
 
-## What's Currently Running (`v0.1.102`)
+## What's Currently Running (`v0.1.103` — built & ready for on-device QA)
 
 - **Fast boot & light footprint:** ~`0.94 s` menu first draw after kernel start; ~`46 / 991 MiB` RAM used at idle.
-- **Safe A/B OTA updates:** `768 MiB` ext4 rootfs inside `1 GiB` A/B slots (`274 MiB` free / `64.3%` used), signed with a local Ed25519 key (upstream keys removed so nothing overwrites this build accidentally).
+- **Safe A/B OTA updates:** `768 MiB` ext4 rootfs inside `1 GiB` A/B slots (`273.94 MiB` free), signed with a local Ed25519 key (upstream keys removed so nothing overwrites this build accidentally).
 - **Arcade & Neo Geo:** `mame2003_plus` and `fbneo` (Neo Geo subset) with `gamelist.xml` real titles, BIOS hiding, and matching theme art across `pixel`, `cart`, `art-book-next`, and `hangar-grid`.
+- **Keyless cover-art scraper (Libretro Thumbnails):** fetches boxart and screenshots directly from `raw.githubusercontent.com/libretro-thumbnails` without an API key or account, with cached GitHub Trees API fallback and `gamelist.xml` title matching.
 - **Experimental Vulkan 1.3 (PanVK on Bifrost `v7`):** Mesa `26.3.3` + split-DRM `VK_KHR_display` + `vulkaninfo`/`vkcube` + RetroArch Vulkan (`khr_display`) + standalone PPSSPP Vulkan. Toggle in **`Settings → General → Graphics backend`** (`OpenGL ES` default / `Vulkan (beta)`). The menu itself stays on NEON software rendering, so you can always fall back cleanly.
 - **PortMaster polish + ports-only Mouse Mode (`pp-portmouse`):** Clean DRM takeover retry (`1.5 s`), hardware cursor-plane clear + SDL2 zero-BO flush (fixes black screen on exit and ghost cursor persistence), and an opt-in virtual `/dev/uinput` mouse daemon active only inside ports.
 - **USB Wi-Fi hot-swap & key-only SSH:** `rtl8192cu` stack + `rtl8192cufw_TMSC.bin` + `usbcore.autosuspend=-1`; Dropbear disables password auth (`-s`) whenever `authorized_keys` is present.

@@ -1,10 +1,10 @@
 # Roadmap
 
-## 1. `v0.1.103` — Polish & Keyless Scraper
-- Fix PPSSPP Vulkan 25 s watchdog kill (`PPFrameBeat()` in Vulkan present path).
-- Fix `pp-portmouse` ImGui scroll drift (auto-zero stick centers, `0.30` scroll deadzone, neutral-before-grab).
-- Hide Wi-Fi status icon when USB adapter is unplugged.
-- Keyless Libretro Thumbnails cover-art backend in `pp-scrape`.
+## 1. `v0.1.103` — Polish & Keyless Scraper *(built, awaiting on-device QA)*
+- [x] Fix PPSSPP Vulkan 25 s watchdog kill (`PPVulkanFrameBeat()` in Vulkan present path — `#1`).
+- [x] Fix `pp-portmouse` ImGui scroll drift (auto-zero stick centers, `0.30` scroll deadzone, neutral-before-grab — `#2`).
+- [x] Hide Wi-Fi status icon when USB adapter is unplugged (`#3`).
+- [x] Keyless Libretro Thumbnails cover-art backend in `pp-scrape` (`#4`).
 
 ## 2. PanVK Bifrost `v7` GPU Driver Engineering (Upstream Candidates)
 - **Split-DRM `VK_KHR_display` hardening (`panvk_wsi.c`):** audit `rockchip-drm` AFBC modifiers, eliminate any `use_buffer_blit` linear copy, check `DRM_CAP_ASYNC_PAGE_FLIP`.
