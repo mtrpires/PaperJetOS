@@ -17,3 +17,6 @@
 - Evaluate `Mupen64Plus-pirry` (threaded Vulkan N64 for Mali-G31) and inspect out-of-tree Panfrost patches.
 - Evaluate `arm32`-only port options (`BennuGD64` / `BennuGD_libretro` vs. on-demand `armhf` + Mesa squashfs on `/mnt/games` — kernel already has `CONFIG_COMPAT=y`).
 - Only after userspace/driver wins are measured: explore safe opt-in mainline DT OPP changes (GPU `600 MHz`, DMC `786 MHz`, per-bin CPU undervolt with rollback).
+
+## 4. Networking & Usability
+- **LAN mDNS hostname (`paperjet.local`):** advertise `paperjet.local` over mDNS whenever SSH or Syncthing is enabled from the options menu so SSH (`root@paperjet.local`) and Syncthing's web UI (`https://paperjet.local:<port>`) work without looking up a changing DHCP IP.
