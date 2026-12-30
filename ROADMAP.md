@@ -6,7 +6,7 @@
 
 ---
 
-## `v0.1.104` — PanVK v7 Acceleration, PPSSPP Tier-1, Scraper/Ports Polish, mDNS & GitHub OTA *(built & signed locally — pending on-device QA)*
+## `v0.1.104` — PanVK v7 Acceleration, PPSSPP Tier-1, Scraper/Ports Polish, mDNS & GitHub OTA *(shipped & verified on R36S)*
 - [x] **PanVK Bifrost `v7` clean driver (`mesa/patches/0004`–`0015`):** port clean non-test patches (`0004`–`0014`) with `batch+desc+zs+1x` enabled by default (bit-exact `9/9` anchors; `+86.7%` *Katamari*, `+24%` *Killzone* matching GLES at `1×` and beating it at `2×`, `4.25×` less *PES 2014* GPU work) plus the 1-line upstream Mesa `26.3.3` fix (`0015`) in `panvk_draw_prepare_vs_copy_desc_job()` (`num_vbs * 2` instead of byte offset `32`). Dual-pass reproducible (`mesa-install.tar.gz` `f7512f7d...`).
 - [x] **PPSSPP Tier-1 (`ppsspp-standalone/patches/0016`–`0018` + `run-ppsspp.sh`):** cherry-pick DavPSP's three clean patches (`VulkanRenderManager` rebind early-exit, `32 MiB` VMA block cap, `sceRtcGetCurrentTick` spin-idle skip — credited to `DavPSP (djparentx, GPL-2.0-or-later)`) and tighten `run-ppsspp.sh` defaults (`DepthRasterMode = 2`, `ReplaceTextures = False`, one-time LF/CRLF-safe migration).
 - [x] **Scraper & Ports artwork fixes (`pp-scrape`, `port_art.c`):** avoid rate-limited `api.github.com` (`HTTP 403`) failures, raise `LR_CACHE_SLOTS` to `64`, report transient failures as `'E'` (never false `'N'`), handle HTML entities/single quotes/`./`/dot titles/token deduplication, and read top-level `Roms/PORTS/gamelist.xml` `<image>` entries (`512 KiB` limit).
@@ -28,6 +28,8 @@
 - **System-wide R36S memory & userspace wins:**
   - `512 MiB` ZRAM (`lzo-rle`/`lz4`) and `cma=32M`.
   - A/B benchmark per-emulator `MESA_GLTHREAD=true` and `zlib-ng --zlib-compat`.
+- **Scraper polish:**
+  - Region/alias matching for titles still missed by Libretro Thumbnails (e.g. *Pro Evolution Soccer*) and optional online artwork scraping for Ports.
 
 ---
 

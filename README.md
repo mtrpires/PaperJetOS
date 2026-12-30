@@ -22,7 +22,7 @@ Internal binary and filesystem paths stay compatible with upstream [PaperPlaneOS
 - **[`mtrpires/paperplane`](https://github.com/mtrpires/paperplane)** (`r36s-custom` branch) — OS builder, kernel config, Mesa `26.3.3` + PanVK patches, `vulkan-tools`, RetroArch, PPSSPP, SDL2 patches, and cores.
 - **[`mtrpires/paperplane-menu`](https://github.com/mtrpires/paperplane-menu)** (`r36s-custom` branch) — NEON-software frontend menu, custom themes, `pp-portmouse`, launcher wrappers, and unit tests.
 
-## What's Currently Built (`v0.1.104` — built & signed locally, pending on-device QA)
+## Current Release (`v0.1.104`)
 
 - **Fast boot & light footprint:** ~`0.94 s` menu first draw after kernel start; ~`46 / 991 MiB` RAM used at idle.
 - **Safe A/B OTA updates via GitHub Releases:** `768 MiB` ext4 rootfs inside `1 GiB` A/B slots (`273.70 MiB` free), pointing `ppupdate` at `mtrpires/PaperJetOS` GitHub Releases and signed with local Ed25519 key `r36s-local-1` (upstream keys removed).

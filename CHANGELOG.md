@@ -2,9 +2,9 @@
 
 All notable changes for PaperJetOS (R36S Panel 4, RK3326). Dates are UTC/local build dates.
 
-## [0.1.104] — 2026-12-30 *(built & signed locally — pending on-device QA)*
+## [0.1.104] — 2026-12-30 *(verified on R36S)*
 
-Local commits (not yet tagged or pushed): `paperplane@c54dbc5` (`r36s-custom`) · `paperplane-menu@630236d` (`r36s-custom`) · build id `pp-d5ea8a75` (`sequence=1104`).
+Fork tags: [`paperplane@v0.1.104`](https://github.com/mtrpires/paperplane/releases/tag/v0.1.104) (`c54dbc5`) · [`paperplane-menu@v0.1.104`](https://github.com/mtrpires/paperplane-menu/releases/tag/v0.1.104) (`630236d`) · build id `pp-d5ea8a75` (`sequence=1104`).
 
 Artifacts:
 - Image: `r36s-universal-paperplane-pp-d5ea8a75.img` (`1090519040` bytes, SHA-256 `e1649a473df12a1dfe571b3f03797d6c6a1191e82be3499af26bc92423776bb6`)
