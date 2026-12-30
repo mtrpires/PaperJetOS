@@ -6,10 +6,11 @@
 
 ---
 
-## `v0.1.104` — PanVK v7 Acceleration, PPSSPP Tier-1, Scraper Fixes, mDNS & GitHub OTA *(in progress)*
-- [ ] **PanVK Bifrost `v7` clean driver (`mesa/patches/0004`–`0014` + upstream fix):** port clean non-test patches with `batch+desc+zs+1x` enabled by default (bit-exact `9/9` anchors; `+86.7%` *Katamari*, `+24%` *Killzone* matching GLES at `1×` and beating it at `2×`, `4.25×` less *PES 2014* GPU work) plus the 1-line upstream Mesa `26.3.3` fix in `panvk_draw_prepare_vs_copy_desc_job()` (`num_vbs * 2` instead of byte offset `32`).
-- [ ] **PPSSPP Tier-1 (`ppsspp-standalone/patches/0016`–`0018` + `run-ppsspp.sh`):** cherry-pick DavPSP's three clean patches (`VulkanRenderManager` rebind early-exit, `32 MiB` VMA block cap, `sceRtcGetCurrentTick` spin-idle skip — credited to `DavPSP (djparentx, GPL-2.0-or-later)`) and review `DepthRasterMode`, `SplineBezierQuality = 0`, and `ReplaceTextures = False` defaults.
-- [ ] **Scraper fixes (`pp-scrape`):** fix missing cover art and screenshots across systems, especially **Ports** (local PortMaster artwork / catalog support plus improved title matching for retro systems).
+## `v0.1.104` — PanVK v7 Acceleration, PPSSPP Tier-1, Scraper/Ports Polish, mDNS & GitHub OTA *(in progress)*
+- [ ] **PanVK Bifrost `v7` clean driver (`mesa/patches/0004`–`0015`):** port clean non-test patches (`0004`–`0014`) with `batch+desc+zs+1x` enabled by default (bit-exact `9/9` anchors; `+86.7%` *Katamari*, `+24%` *Killzone* matching GLES at `1×` and beating it at `2×`, `4.25×` less *PES 2014* GPU work) plus the 1-line upstream Mesa `26.3.3` fix (`0015`) in `panvk_draw_prepare_vs_copy_desc_job()` (`num_vbs * 2` instead of byte offset `32`).
+- [ ] **PPSSPP Tier-1 (`ppsspp-standalone/patches/0016`–`0018` + `run-ppsspp.sh`):** cherry-pick DavPSP's three clean patches (`VulkanRenderManager` rebind early-exit, `32 MiB` VMA block cap, `sceRtcGetCurrentTick` spin-idle skip — credited to `DavPSP (djparentx, GPL-2.0-or-later)`) and tighten `run-ppsspp.sh` defaults (`DepthRasterMode = 2`, `ReplaceTextures = False`).
+- [ ] **Scraper & Ports artwork fixes (`pp-scrape`, `port_art.c`):** switch Libretro index lookup from rate-limited `api.github.com` (`HTTP 403`) to `thumbnails.libretro.com` static HTML directory indexes, fix dot truncation in Libretro title matching (plus conservative token matching), and read top-level `Roms/PORTS/gamelist.xml` `<image>` entries in `port_art.c`.
+- [ ] **Universal port cursor hiding & global port-quit hotkeys (`pp-portmouse`, `ports.c`):** hide the DRM hardware cursor at launch for all ports (including SDL3 / statically linked SDL3 ports, not just SDL2), show it only while `L3+R3` Mouse Mode is toggled ON and hide it again when toggled OFF, and add global port-quit hotkeys (hold `Start+Select` or `FN+Start`) so any port exits cleanly back to the menu regardless of `BTN_TRIGGER_HAPPY*` handling in per-port scripts.
 - [ ] **LAN mDNS hostname (`paperjet.local`):** advertise `paperjet.local` over mDNS whenever SSH or Syncthing is enabled from the options menu so SSH (`root@paperjet.local`) and Syncthing's web UI work without looking up a changing DHCP IP.
 - [ ] **GitHub OTA updates (`manifest/release.json` + signed `paperplane.index`):** point `ppupdate` at `mtrpires/PaperJetOS` GitHub Releases so `v0.1.105+` updates check, download, verify (Ed25519), and install directly on the R36S over Wi-Fi.
 
@@ -23,7 +24,7 @@
   - **Driver hardening & upstreaming:** `panvk_wsi.c` AFBC modifier / `DRM_CAP_ASYNC_PAGE_FLIP` audit, `layers-2` fix, `vkcube` `VK_KHR_display` SIGSEGV fix, and upstream Mesa MRs.
 - **Vulkan PortMaster ports enablement:**
   - Fix Vulkan detection/loader plumbing for PortMaster ports on Mesa PanVK (ports currently abort looking for `libmali`).
-  - Test and validate Vulkan on the **God of War Collection PSP** port; check whether the **New Super Mario Bros. Wii** port implements Vulkan (if OpenGL-only, track it in the Vulkan Ports Wishlist below).
+  - Test and validate Vulkan on both the **God of War Collection PSP** port and the **New Super Mario Bros. Wii** port (which ships a Vulkan `dawn` / Aurora backend alongside GLES `vgx`).
 - **System-wide R36S memory & userspace wins:**
   - `512 MiB` ZRAM (`lzo-rle`/`lz4`) and `cma=32M`.
   - A/B benchmark per-emulator `MESA_GLTHREAD=true` and `zlib-ng --zlib-compat`.
@@ -31,7 +32,7 @@
 ---
 
 ## Backlog (`v0.1.106+`) & Wishlist
-- **Vulkan Ports Wishlist:** explore/enable Vulkan backends on ports that stand to gain from PanVK `v7` — **Starship**, **SpaghettiKart**, **Perfect Dark**, and **New Super Mario Bros. Wii** (if not yet Vulkan-enabled).
+- **Vulkan Ports Wishlist:** explore/enable Vulkan backends on ports that stand to gain from PanVK `v7` — **Starship**, **SpaghettiKart**, and **Perfect Dark**.
 - **`arm32` port runtime:** evaluate `BennuGD64` / `BennuGD_libretro` vs. an on-demand `armhf` + Mesa squashfs mounted from `/mnt/games` (kernel already has `CONFIG_COMPAT=y`).
 - **Additional emulators & PPSSPP follow-ups:**
   - Evaluate `Mupen64Plus-pirry` (threaded Vulkan N64 for Mali-G31) and audit out-of-tree Panfrost patches.
